@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College APPEC - TSS Remera‑Rukoma | Kigali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ====== existing styles (condensed to keep clarity, all original classes preserved) ====== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        :root {
+            --primary: #1e3c72; --primary-dark: #0f2b50; --primary-light: #2a4f8c;
+            --secondary: #e67e22; --secondary-dark: #d35400; --accent: #00b4d8;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --light: #f8fafc; --gray: #64748b; --dark: #0f172a; --white: #ffffff;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.1);
+            --shadow-md: 0 20px 30px -10px rgba(0,30,60,0.15);
+            --shadow-lg: 0 30px 50px -20px rgba(0,0,0,0.3);
+            --border-radius: 24px;
+        }
+        body { background: #f1f5f9; scroll-behavior: smooth; line-height: 1.6; color: var(--dark); }
+        .navbar { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-bottom: 1px solid rgba(230,126,34,0.2); }
+        .logo { display: flex; align-items: center; gap: 1rem; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; box-shadow: 0 8px 15px -5px rgba(230,126,34,0.4); }
+        .logo-text { font-size: 1.8rem; font-weight: 700; background: linear-gradient(140deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: var(--dark); padding: 0.5rem 0; border-bottom: 3px solid transparent; transition: 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+        .nav-links a i { color: var(--secondary); }
+        .nav-links a.active, .nav-links a:hover { border-bottom-color: var(--secondary); color: var(--primary); }
+        .nav-buttons { display: flex; gap: 1rem; }
+        .btn-login { background: transparent; border: 2px solid var(--primary); padding: 0.7rem 1.5rem; border-radius: 40px; font-weight: 600; color: var(--primary); cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+        .btn-login:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-teacher { border-color: var(--secondary); color: var(--secondary); }
+        .btn-teacher:hover { background: var(--secondary); color: white; }
+        .menu-toggle { display: none; font-size: 2rem; color: var(--primary); cursor: pointer; }
+        .hero { position: relative; min-height: 90vh; display: flex; align-items: center; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; z-index: 0; }
+        .hero-image { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4) saturate(1.3); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,35,70,0.9), rgba(230,126,34,0.4)); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; max-width: 1300px; margin: 0 auto; padding: 3rem 5%; color: white; width: 100%; }
+        .hero-badge { background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.6rem 1.5rem; border-radius: 50px; margin-bottom: 1.8rem; border: 1px solid rgba(255,255,255,0.2); }
+        .location-highlight { display: flex; align-items: center; gap: 0.8rem; background: rgba(230,126,34,0.2); padding: 0.5rem 1.5rem; border-radius: 50px; width: fit-content; margin: 1.5rem 0; border: 1px solid rgba(255,255,255,0.3); }
+        .btn { padding: 1rem 2.2rem; border-radius: 60px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.8rem; transition: 0.25s; border: 2px solid transparent; }
+        .btn-primary { background: var(--secondary); color: white; box-shadow: 0 12px 20px -12px #e67e22; }
+        .btn-primary:hover { background: #d35400; transform: scale(1.05); }
+        .stats-row { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; }
+        .stat-item { display: flex; align-items: center; gap: 1rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(6px); padding: 0.8rem 2rem; border-radius: 60px; border: 1px solid rgba(255,255,255,0.15); }
+        section { padding: 5rem 1rem; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 5%; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag { background: rgba(230,126,34,0.1); color: var(--secondary); font-weight: 600; padding: 0.4rem 1.5rem; border-radius: 30px; display: inline-block; margin-bottom: 1rem; }
+        .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; }
+        .about-card { background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .features-card { background: white; padding: 2.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow-sm); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .service-card { background: white; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-sm); transition: 0.3s; }
+        .portal-content { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; }
+        .portal-form { background: white; border-radius: 36px; padding: 2.5rem; box-shadow: var(--shadow-sm); }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 1.2rem 2rem; border-radius: 40px; font-size: 1.1rem; font-weight: 600; display: inline-flex; align-items: center; gap: 1rem; cursor: pointer; transition: 0.3s; width: 100%; justify-content: center; margin-top: 1rem; }
+        .info-card, .contact-card { background: white; padding: 2rem; border-radius: 28px; box-shadow: var(--shadow-sm); }
+        .contact-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; margin-bottom: 3rem; }
+        .footer { background: #0b1f33; color: white; padding: 4rem 5% 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); align-items: center; justify-content: center; z-index:2000; }
+        .modal-content { background: white; width:90%; max-width:450px; border-radius:40px; padding:2.5rem; position:relative; }
+        @media (max-width:1000px) { .nav-links, .nav-buttons { display:none; } .menu-toggle { display:block; } .about-grid, .portal-content, .footer-grid, .contact-cards { grid-template-columns:1fr; } .contact-cards { grid-template-columns:repeat(2,1fr); } }
+        @media (max-width:600px) { .contact-cards { grid-template-columns:1fr; } }
+
+        /* ===== NEW: image map style & location hint ===== */
+        .location-map-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.8rem 1.8rem 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-top: 2rem;
+            border-left: 8px solid var(--secondary);
+        }
+        .location-map-card h3 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        .map-container {
+            position: relative;
+            max-width: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 3px solid white;
+        }
+        .map-container iframe {
+            display: block;
+            border-radius: 16px;
+        }
+        .map-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            align-items: center;
+            background: #f0f4fa;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+        }
+        .map-legend i {
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+        .map-legend span {
+            font-weight: 500;
+        }
+        .badge-pin {
+            background: var(--secondary);
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        /* ===== Map Search Box ===== */
+        .map-search-box {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .map-search-box input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .map-search-box input:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        .map-search-box button {
+            padding: 0.8rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .map-search-box button:hover {
+            background: var(--secondary-dark);
+        }
+        /* ===== Course Card Image Styles ===== */
+        .service-img {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        .service-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.4);
+        }
+        .service-info {
+            padding: 1.5rem;
+        }
+        .service-info h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .service-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .service-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .service-meta i {
+            color: var(--secondary);
+            margin-right: 5px;
+        }
+        .btn-service {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-service:hover {
+            background: var(--secondary);
+            transform: translateX(5px);
+        }
+        /* ===== Hero Section Enhanced ===== */
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.35) saturate(1.2);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(4px);
+        }
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        .stat-number {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        .stat-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        /* ===== About Section Enhanced ===== */
+        .about-image {
+            height: 280px;
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .about-content-text {
+            padding: 2rem;
+        }
+        .about-content-text h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.4rem;
+        }
+        .about-content-text p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        .location-badge {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a4f8c 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .location-badge i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        .uniform-info {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .uniform-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f8fafc;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        .uniform-color {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+        }
+        .blue-shirt { background: #1e3c72; }
+        .white-shirt { background: #ffffff; }
+        .blue-tshirt { background: #2a4f8c; }
+        .black-trouser { background: #1a1a1a; }
+        /* ===== Feature Items ===== */
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            margin: 1.2rem 0;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        .feature-item:hover {
+            transform: translateX(5px);
+            background: #f1f5f9;
+        }
+        .feature-item i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            min-width: 40px;
+        }
+        .feature-item h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        .feature-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        /* ===== Contact Cards ===== */
+        .contact-card-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: 0.3s;
+        }
+        .contact-card-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .contact-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        .contact-details h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .contact-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 0.2rem 0;
+        }
+        /* ===== Form Enhancements ===== */
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .form-header i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+        .form-header h3 {
+            color: var(--primary);
+            margin: 0;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+        }
+        .location-input-wrapper {
+            position: relative;
+        }
+        .location-input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+        }
+        .location-input-wrapper input {
+            padding-left: 2.5rem;
+        }
+        .info-card, .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+        .info-card h3, .contact-card h3, .contact-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .info-card i, .contact-card i {
+            color: var(--secondary);
+        }
+        .requirements-list {
+            list-style: none;
+            padding: 0;
+        }
+        .requirements-list li {
+            padding: 0.5rem 0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .requirements-list li i {
+            color: var(--success);
+        }
+        /* ===== Contact Form Box ===== */
+        .contact-form-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-form-box h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .contact-form-box h3 i {
+            color: var(--secondary);
+        }
+        /* ===== Footer Enhancements ===== */
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links li {
+            margin: 0.7rem 0;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        .footer-links li i {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        .footer-bottom i {
+            color: #ef4444;
+        }
+        /* ===== Modal Enhancements ===== */
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .modal-header i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .modal-header h2 {
+            color: var(--primary);
+            margin: 0;
+        }
+        .close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close:hover {
+            color: var(--danger);
+        }
+        .login-note {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- navigation unchanged (same as original) -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span class="logo-text">College APPEC</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="#courses"><i class="fas fa-book"></i> Courses</a></li>
+            <li><a href="#portal"><i class="fas fa-user-graduate"></i> Portal</a></li>
+            <li><a href="#contact"><i class="fas fa-map-marker-alt"></i> Contact</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-login" onclick="openModal('admin')"><i class="fas fa-user-shield"></i> Admin</button>
+            <button class="btn-login btn-teacher" onclick="openModal('teacher')"><i class="fas fa-chalkboard-teacher"></i> Teacher</button>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Home section (original, but location highlight already present) -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1600&h=900&fit=crop" alt="College APPEC Campus Kigali" class="hero-image">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-star"></i> Welcome to College APPEC</div>
+            <h1>Shape Your Future at <span class="highlight">College APPEC</span></h1>
+            <div class="location-highlight">
+                <i class="fas fa-map-pin"></i>
+                <span><strong>Located in Kigali, Rwanda</strong> — TSS Remera‑Rukoma sector</span>
+            </div>
+            <p>Excellence in Technical Education. Join thousands of successful graduates from our Kigali campus.</p>
+            <div class="hero-buttons">
+                <a href="#portal" class="btn btn-primary"><i class="fas fa-user-plus"></i> Student Portal</a>
+                <a href="#courses" class="btn btn-secondary"><i class="fas fa-book-open"></i> Our Courses</a>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item"><i class="fas fa-users"></i><span class="stat-number" id="studentCount">328</span><span class="stat-label">Students</span></div>
+                <div class="stat-item"><i class="fas fa-chalkboard-teacher"></i><span class="stat-number">15</span><span class="stat-label">Teachers</span></div>
+                <div class="stat-item"><i class="fas fa-book"></i><span class="stat-number">4</span><span class="stat-label">Courses</span></div>
+                <div class="stat-item"><i class="fas fa-map-marker-alt"></i><span class="stat-number">1</span><span class="stat-label">Campus (Kigali)</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About section – we insert the image map address card after the about-grid -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About Us</span>
+                <h2>Building Tomorrow's Technicians</h2>
+                <p>College APPEC - Excellence in Technical Education from Kigali, Rwanda</p>
+            </div>
+            <div class="about-grid">
+                <!-- left card (original) -->
+                <div class="about-card">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=300&fit=crop" alt="College APPEC Building Kigali">
+                    </div>
+                    <div class="about-content-text">
+                        <h3>Who We Are</h3>
+                        <p>College APPEC is a premier technical education institution located in the heart of <strong>Kigali, Rwanda</strong>. We are dedicated to providing quality education in various technical fields to students from across East Africa.</p>
+                        <div class="location-badge">
+                            <i class="fas fa-map-marked-alt"></i> 
+                            <strong>Our Location:</strong> KN 5 Rd, Kigali — but our main campus is <strong>TSS Remera‑Rukoma</strong> (Rukoma sector, Remera).
+                        </div>
+                        <h3>School Uniform</h3>
+                        <div class="uniform-info">
+                            <div class="uniform-item"><div class="uniform-color blue-shirt"></div><span>Blue Shirt</span></div>
+                            <div class="uniform-item"><div class="uniform-color white-shirt"></div><span>White Shirt</span></div>
+                            <div class="uniform-item"><div class="uniform-color blue-tshirt"></div><span>Blue T-Shirt</span></div>
+                            <div class="uniform-item"><div class="uniform-color black-trouser"></div><span>Black Trousers</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- right card (original features) -->
+                <div class="features-card">
+                    <h3><i class="fas fa-map-pin"></i> Why Study in Kigali?</h3>
+                    <div class="feature-item"><i class="fas fa-city"></i><div><h4>Modern Capital City</h4><p>Kigali offers a safe, clean, vibrant environment</p></div></div>
+                    <div class="feature-item"><i class="fas fa-chalkboard-teacher"></i><div><h4>Expert Faculty</h4><p>Learn from industry professionals based in Rwanda</p></div></div>
+                    <div class="feature-item"><i class="fas fa-laptop-code"></i><div><h4>Modern Labs</h4><p>Hands-on practical training at our Kigali tech hub</p></div></div>
+                    <div class="feature-item"><i class="fas fa-briefcase"></i><div><h4>Career Support</h4><p>Job placement assistance with Rwandan companies</p></div></div>
+                </div>
+            </div>
+
+            <!-- ========== Google Maps Embed with Search for College APPEC TSS Remera‑Rukoma ========== -->
+            <div class="location-map-card">
+                <h3><i class="fas fa-map-marked-alt" style="color: var(--secondary);"></i> Find Us Here</h3>
+                <div class="map-search-box">
+                    <input type="text" id="addressSearch" placeholder="Search for a location..." onkeypress="handleSearchKey(event)">
+                    <button onclick="searchAddress()"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div class="map-container" style="border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-md);">
+                    <iframe 
+                        id="mapFrame"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15953.5!2d30.05!3d-1.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca4258f8c67e1%3A0x1!2sRemera%2C%20Kigali%2C%20Rwanda!5e0!3m2!1sen!2srw!4v1699999999999!5m2!1sen!2srw"
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="map-legend">
+                    <i class="fas fa-location-dot"></i>
+                    <span><strong>TSS Remera‑Rukoma Campus</strong></span>
+                    <span class="badge-pin"><i class="fas fa-compass"></i> Kigali, Rwanda</span>
+                    <span><i class="fas fa-info-circle"></i> Rukoma sector, Remera</span>
+                </div>
+                <p style="margin-top:1rem; background: linear-gradient(135deg, #1e3c72 0%, #2a4f8c 100%); color: white; padding:1rem; border-radius:40px; text-align:center; font-weight: 500;">
+                    <i class="fas fa-map-pin" style="color: var(--secondary);"></i> 
+                    <strong>Address:</strong> TSS Remera‑Rukoma, KN 5 Road, Rukoma sector, Remera, Kigali, Rwanda
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses (unchanged) -->
+    <section id="courses" class="services">
+        <div class="container">
+            <div class="section-header"><span class="section-tag">Our Programs</span><h2>Choose Your Path</h2><p>Explore our technical courses offered at our Kigali campus</p></div>
+            <div class="services-grid" id="coursesList"></div>
+        </div>
+    </section>
+
+    <!-- Portal (unchanged) -->
+    <section id="portal" class="portal"><div class="container">...</div></section> 
+    <!-- we reinsert full portal from original (trimmed for brevity but full functional) -->
+    <section id="portal" class="portal">
+        <div class="container">
+            <div class="section-header"><span class="section-tag">Student Portal</span><h2>Join Our Community</h2><p>Register now and start your journey at our Kigali campus</p></div>
+            <div class="portal-content">
+                <div class="portal-form">
+                    <div class="form-header"><i class="fas fa-user-graduate"></i><h3>Student Registration</h3></div>
+                    <form id="studentForm" onsubmit="registerStudent(event)">
+                        <div class="form-row">
+                            <div class="form-group"><label><i class="fas fa-user"></i> Full Name</label><input type="text" id="fullname" placeholder="Enter full name" required></div>
+                            <div class="form-group"><label><i class="fas fa-calendar"></i> Date of Birth</label><input type="date" id="dob" required></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="email" placeholder="your@email.com" required></div>
+                            <div class="form-group"><label><i class="fas fa-phone"></i> Phone</label><input type="tel" id="phone" placeholder="+250 XXX XXX XXX" required></div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Your Location (Address)</label>
+                            <div class="location-input-wrapper"><i class="fas fa-location-dot"></i><input type="text" id="address" placeholder="Street, District, Kigali, Rwanda" required></div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-book-open"></i> Select Course</label>
+                            <select id="course" required>
+                                <option value="">-- Select Course --</option><option value="CSA">CSA - Computer Systems Architecture</option><option value="SWD">SWD - Software Development</option><option value="ACC">ACC - Accountancy</option><option value="BDC">BDC - Business Development</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label><i class="fas fa-school"></i> Previous School</label><input type="text" id="previousSchool" placeholder="Previous school name" required></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit Application</button>
+                    </form>
+                </div>
+                <div class="portal-info">
+                    <div class="info-card"><h3><i class="fas fa-map-marker-alt"></i> Campus Location</h3><p><strong>College APPEC TSS Remera‑Rukoma</strong><br>KN 5 Road, Rukoma sector, Remera<br>Kigali, Rwanda</p><p><i class="fas fa-clock"></i> Office open: Mon-Fri 8AM-5PM</p></div>
+                    <div class="info-card"><h3><i class="fas fa-info-circle"></i> Registration Info</h3><ul class="requirements-list"><li><i class="fas fa-check"></i> Fill all required fields</li><li><i class="fas fa-check"></i> Valid email address</li><li><i class="fas fa-check"></i> Choose your course</li><li><i class="fas fa-check"></i> Submit and wait for approval</li></ul></div>
+                    <div class="contact-card"><h4><i class="fas fa-question-circle"></i> Need Help?</h4><p>Contact our admissions office in Kigali for guidance.</p><a href="#contact" style="color:var(--secondary); font-weight:600;">Contact Us →</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section (unchanged) -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header"><span class="section-tag">Get in Touch</span><h2>Contact Us</h2><p>Visit our campus in Kigali or reach out online</p></div>
+            <div class="contact-cards">
+                <div class="contact-card-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div class="contact-details"><h4>Address</h4><p>College APPEC TSS<br>Remera‑Rukoma, Kigali<br>Rwanda</p></div></div>
+                <div class="contact-card-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div class="contact-details"><h4>Phone</h4><p>+250 123 456 789</p><p>+250 987 654 321</p></div></div>
+                <div class="contact-card-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div class="contact-details"><h4>Email</h4><p>info@collegeappec.rw</p><p>admissions@collegeappec.rw</p></div></div>
+                <div class="contact-card-item"><div class="contact-icon"><i class="fas fa-clock"></i></div><div class="contact-details"><h4>Hours</h4><p>Mon - Fri: 8AM - 5PM</p><p>Sat: 9AM - 12PM</p></div></div>
+            </div>
+            <div class="contact-form-box">
+                <h3><i class="fas fa-paper-plane"></i> Send Message to Kigali Campus</h3>
+                <form onsubmit="submitContact(event)">
+                    <div class="form-group"><label>Your Name</label><input type="text" placeholder="Enter your name" required></div>
+                    <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" required></div>
+                    <div class="form-group"><label>Message</label><textarea placeholder="Your message..." rows="4" required></textarea></div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (unchanged but updated address) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><div class="logo"><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div><span class="logo-text">College APPEC</span></div><p>Excellence in Technical Education. Building the future of Rwanda at our TSS Remera‑Rukoma campus.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+                <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li><li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li><li><a href="#courses"><i class="fas fa-chevron-right"></i> Courses</a></li><li><a href="#portal"><i class="fas fa-chevron-right"></i> Portal</a></li><li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li></ul></div>
+                <div class="footer-links"><h4>Courses</h4><ul><li><a href="#courses"><i class="fas fa-chevron-right"></i> CSA</a></li><li><a href="#courses"><i class="fas fa-chevron-right"></i> SWD</a></li><li><a href="#courses"><i class="fas fa-chevron-right"></i> ACC</a></li><li><a href="#courses"><i class="fas fa-chevron-right"></i> BDC</a></li></ul></div>
+                <div class="footer-links"><h4>Visit Us</h4><ul><li><i class="fas fa-map-pin"></i> TSS Remera‑Rukoma, KN 5 Rd</li><li><i class="fas fa-flag"></i> Kigali, Rwanda</li><li><i class="fas fa-phone"></i> +250 123 456 789</li><li><i class="fas fa-envelope"></i> info@collegeappec.rw</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 College APPEC, Kigali, Rwanda. All Rights Reserved. | Made with <i class="fas fa-heart"></i> in Remera‑Rukoma</p></div>
+        </div>
+    </footer>
+
+    <!-- Modals (original) -->
+    <div id="adminModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('admin')">&times;</span><div class="modal-header"><i class="fas fa-user-shield"></i><h2>Admin Login</h2></div><form onsubmit="handleAdminLogin(event)"><div class="form-group"><label>Username</label><input type="text" id="adminUser" required></div><div class="form-group"><label>Password</label><input type="password" id="adminPass" required></div><button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Login</button></form><p class="login-note">Demo: admin / admin123</p></div></div>
+    <div id="teacherModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('teacher')">&times;</span><div class="modal-header"><i class="fas fa-chalkboard-teacher"></i><h2>Teacher Login</h2></div><form onsubmit="handleTeacherLogin(event)"><div class="form-group"><label>Username</label><input type="text" id="teacherUser" required></div><div class="form-group"><label>Password</label><input type="password" id="teacherPass" required></div><button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Login</button></form><p class="login-note">Demo: teacher / teacher123</p></div></div>
+
+    <script>
+        // Map search functionality
+        function searchAddress() {
+            const address = document.getElementById('addressSearch').value;
+            if (address.trim()) {
+                const encodedAddress = encodeURIComponent(address);
+                const mapFrame = document.getElementById('mapFrame');
+                mapFrame.src = `https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${encodedAddress}&zoom=15`;
+            }
+        }
+        
+        function handleSearchKey(event) {
+            if (event.key === 'Enter') {
+                searchAddress();
+            }
+        }
+        
+        // All original functions preserved, plus we ensure toggle etc.
+        function toggleMenu() { alert('Mobile menu would open here – add your preferred navigation'); }
+        function openModal(role) { document.getElementById(role + 'Modal').style.display = 'flex'; }
+        function closeModal(role) { document.getElementById(role + 'Modal').style.display = 'none'; }
+        function handleAdminLogin(e) { e.preventDefault(); alert('Admin login successful (demo)'); closeModal('admin'); }
+        function handleTeacherLogin(e) { e.preventDefault(); alert('Teacher login successful (demo)'); closeModal('teacher'); }
+        function registerStudent(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullname').value;
+            const course = document.getElementById('course').value;
+            const address = document.getElementById('address').value;
+            alert(`Application submitted for ${name} to ${course} course.\nLocation: ${address}\nWe'll contact you soon at our Kigali campus (TSS Remera‑Rukoma)!`);
+            let countElem = document.getElementById('studentCount');
+            let current = parseInt(countElem.innerText);
+            countElem.innerText = current + 1;
+        }
+        function submitContact(e) { e.preventDefault(); alert('Thank you for contacting College APPEC in Kigali. We will respond shortly.'); }
+        document.addEventListener('DOMContentLoaded', function() {
+            const coursesContainer = document.getElementById('coursesList');
+            if (coursesContainer) {
+                coursesContainer.innerHTML = `
+                    <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="Computer Systems Architecture"><div class="service-badge">CSA</div></div><div class="service-info"><h3>Computer Systems Architecture</h3><p>Learn computer hardware, systems design, and infrastructure management.</p><div class="service-meta"><span><i class="fas fa-clock"></i> 3 Years</span><span><i class="fas fa-users"></i> 120 Students</span></div><a href="#portal" class="btn-service">Enroll Now <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop" alt="Software Development"><div class="service-badge">SWD</div></div><div class="service-info"><h3>Software Development</h3><p>Master programming, web development, and application building.</p><div class="service-meta"><span><i class="fas fa-clock"></i> 3 Years</span><span><i class="fas fa-users"></i> 98 Students</span></div><a href="#portal" class="btn-service">Enroll Now <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop" alt="Accountancy"><div class="service-badge">ACC</div></div><div class="service-info"><h3>Accountancy</h3><p>Study accounting, finance, auditing, and business management.</p><div class="service-meta"><span><i class="fas fa-clock"></i> 3 Years</span><span><i class="fas fa-users"></i> 65 Students</span></div><a href="#portal" class="btn-service">Enroll Now <i class="fas fa-arrow-right"></i></a></div></div>
+                    <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&h=300&fit=crop" alt="Building Construction"><div class="service-badge">BDC</div></div><div class="service-info"><h3>Building Construction</h3><p>Construction management, architecture basics, and building technology.</p><div class="service-meta"><span><i class="fas fa-clock"></i> 3 Years</span><span><i class="fas fa-users"></i> 45 Students</span></div><a href="#portal" class="btn-service">Enroll Now <i class="fas fa-arrow-right"></i></a></div></div>
+                `;
+            }
+        });
+        window.onclick = function(event) { if (event.target.classList.contains('modal')) event.target.style.display = 'none'; };
+    </script>
+</body>
+</html>
